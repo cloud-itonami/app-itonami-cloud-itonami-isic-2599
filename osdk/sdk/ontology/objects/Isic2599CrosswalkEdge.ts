@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PressLineEquipment } from './PressLineEquipment.js';
-import type { ShipmentOrder } from './ShipmentOrder.js';
+import type { Isic2599ConceptNode } from './Isic2599ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionBatch {
+export namespace Isic2599CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'defectRatePercent'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'logTimestamp'
-    | 'operatorId'
-    | 'productCategory'
-    | 'totalWeightKg'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly includedBatches: ShipmentOrder.ObjectSet;
-    readonly producedBatches: PressLineEquipment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2599ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +58,9 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'DefectRatePercent'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly defectRatePercent: $PropType['double'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace ProductionBatch {
     /**
      *   property status: active
      *
-     *   display name: 'LogTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly logTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly productCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWeightKg'
+     *   display name: 'TargetConceptCode'
      */
-    readonly totalWeightKg: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace ProductionBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionBatch, ProductionBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2599CrosswalkEdge, Isic2599CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
-  > = $Osdk.Instance<ProductionBatch, OPTIONS, K>;
+    K extends keyof Isic2599CrosswalkEdge.Props = keyof Isic2599CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2599CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionBatch.Props = keyof ProductionBatch.Props,
+    K extends keyof Isic2599CrosswalkEdge.Props = keyof Isic2599CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionBatch extends $ObjectTypeDefinition {
+export interface Isic2599CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isic2599CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionBatch.ObjectSet;
-    props: ProductionBatch.Props;
-    linksType: ProductionBatch.Links;
-    strictProps: ProductionBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'ProductionBatch';
-    description: 'A logged batch of fabricated metal products produced on the stamping-press / pressing-line / wire-forming production line, carrying product-category, weight, and defect-rate data.';
-    displayName: 'Production Batch';
+    objectSet: Isic2599CrosswalkEdge.ObjectSet;
+    props: Isic2599CrosswalkEdge.Props;
+    linksType: Isic2599CrosswalkEdge.Links;
+    strictProps: Isic2599CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2599CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2599 concepts to external registries.';
+    displayName: 'ISIC-2599 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,30 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      includedBatches: $ObjectMetadata.Link<ShipmentOrder, true>;
-      producedBatches: $ObjectMetadata.Link<PressLineEquipment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic2599ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,9 +193,9 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectRatePercent'
+       *   display name: 'CrosswalkEdgeId'
        */
-      defectRatePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LogTimestamp'
+       *   display name: 'MappingRelation'
        */
-      logTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      productCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWeightKg'
+       *   display name: 'TargetConceptCode'
        */
-      totalWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface ProductionBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionBatch';
+    rid: 'ri.Isic2599CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionBatch = {
+export const Isic2599CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProductionBatch',
+  apiName: 'Isic2599CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionBatch',
+    rid: 'ri.Isic2599CrosswalkEdge',
   },
-} satisfies ProductionBatch & { internalDoNotUseMetadata: { rid: string } } as ProductionBatch;
+} satisfies Isic2599CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2599CrosswalkEdge;
